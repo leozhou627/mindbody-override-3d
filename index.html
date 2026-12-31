@@ -22,7 +22,12 @@
       try {
         var p = (JSON.parse(localStorage.getItem('mbo3d-settings') || '{}').state || {}).theme || 'auto'
         var h = localStorage.getItem('mbo3d-hour'); h = h ? Number(h) % 24 : new Date().getHours()
-        if (p === 'light' || (p === 'auto' && h >= 5 && h < 21)) document.documentElement.classList.add('light')
+        if (p === 'light' || (p === 'auto' && h >= 5 && h < 21)) {
+          document.documentElement.classList.add('light')
+          // 階段 58：網址列／狀態列也一起換成奶油色，不先閃一下墨青
+          var m = document.querySelector('meta[name="theme-color"]')
+          if (m) m.setAttribute('content', '#f6f1e7')
+        }
       } catch (e) {}
     </script>
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -51,11 +56,11 @@
     <meta name="twitter:description" content="每天一分鐘，在陽光心靈小舖跟著聲音呼吸。生活教育工具，非醫療診斷。" />
     <meta name="twitter:image" content="https://leozhou627.github.io/mindbody-override-3d/og-cover.png" />
     <link rel="canonical" href="https://leozhou627.github.io/mindbody-override-3d/" />
-    <script type="module" crossorigin src="./assets/index-B052VSg4.js"></script>
+    <script type="module" crossorigin src="./assets/index-CWu8x5Vd.js"></script>
     <link rel="modulepreload" crossorigin href="./assets/react-Dn74rCZs.js">
     <link rel="modulepreload" crossorigin href="./assets/vendor-BWhrhl7a.js">
     <link rel="stylesheet" crossorigin href="./assets/index-BIm4MJLA.css">
-    <meta name="app-version" content="57-202612311407" />
+    <meta name="app-version" content="58-202612311637" />
   <link rel="manifest" href="./manifest.webmanifest"><script id="vite-plugin-pwa:register-sw" src="./registerSW.js"></script></head>
   <body>
     <div id="root"><div id="boot" aria-label="身心安頓 載入中"><i></i>身心安頓</div></div>
